@@ -40,7 +40,7 @@ export default function Home() {
       <main className="page-container">
         <section className="section success-panel">
           <h1>Pedido realizado com sucesso!</h1>
-          <p>Obrigado por comprar na nossa mini loja. Seu pedido foi finalizado com sucesso.</p>
+          <p>Obrigado pela compra. Seu pedido foi enviado com sucesso.</p>
         </section>
       </main>
     )
@@ -48,23 +48,12 @@ export default function Home() {
 
   return (
     <main className="page-container">
-      <header className="page-hero">
-        <div>
-          <p className="eyebrow">Loja de testes</p>
-          <h1 className="page-title">Mini Loja</h1>
-          <p className="page-description">
-            Aproveite a experiência de compra e finalize seu pedido com poucos cliques.
-          </p>
-        </div>
-        <div className="hero-card">
-          <p className="hero-card-title">Carrinho</p>
-          <p>{cartItems.length} item{cartItems.length === 1 ? '' : 's'} selecionado(s)</p>
-          <p>
-            {cartItems.length === 0
-              ? 'Adicione produtos ao carrinho para ver o total.'
-              : 'Revise os produtos e finalize a compra.'}
-          </p>
-        </div>
+      <header className="page-header">
+        <h1 className="page-title">Mini Loja</h1>
+        <p className="page-description">
+          Projeto simples de loja virtual com produtos, carrinho e formulario.
+        </p>
+        <p className="page-info">Itens no carrinho: {cartItems.length}</p>
       </header>
 
       <section className="section">
@@ -82,7 +71,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="content-columns">
+      <div className="simple-layout">
         <section className="section">
           <div className="section-header">
             <h2>Carrinho</h2>
