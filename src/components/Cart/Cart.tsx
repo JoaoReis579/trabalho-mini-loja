@@ -18,20 +18,19 @@ export function Cart({ items, onRemove }: CartProps) {
   })
 
   if (items.length === 0) {
-    return <p>Seu carrinho está vazio</p>
+    return <p className="empty-cart">Seu carrinho está vazio</p>
   }
 
   return (
-    <section>
-      <h2>Carrinho</h2>
-      <ul>
+    <section className="cart-panel">
+      <ul className="cart-items">
         {items.map((item) => (
           <li key={item.product.id}>
             <CartItem item={item} onRemove={onRemove} />
           </li>
         ))}
       </ul>
-      <p>Total: {formattedTotal}</p>
+      <p className="cart-total">Total: {formattedTotal}</p>
     </section>
   )
 }

@@ -36,16 +36,42 @@ export default function Home() {
   }
 
   if (submitted) {
-    return <h1>Pedido realizado com sucesso!</h1>
+    return (
+      <main className="page-container">
+        <section className="section success-panel">
+          <h1>Pedido realizado com sucesso!</h1>
+          <p>Obrigado por comprar na nossa mini loja. Seu pedido foi finalizado com sucesso.</p>
+        </section>
+      </main>
+    )
   }
 
   return (
-    <main style={{ fontFamily: 'sans-serif', padding: '2rem', maxWidth: '960px', margin: '0 auto' }}>
-      <h1>Mini Loja</h1>
+    <main className="page-container">
+      <header className="page-hero">
+        <div>
+          <p className="eyebrow">Loja de testes</p>
+          <h1 className="page-title">Mini Loja</h1>
+          <p className="page-description">
+            Aproveite a experiência de compra e finalize seu pedido com poucos cliques.
+          </p>
+        </div>
+        <div className="hero-card">
+          <p className="hero-card-title">Carrinho</p>
+          <p>{cartItems.length} item{cartItems.length === 1 ? '' : 's'} selecionado(s)</p>
+          <p>
+            {cartItems.length === 0
+              ? 'Adicione produtos ao carrinho para ver o total.'
+              : 'Revise os produtos e finalize a compra.'}
+          </p>
+        </div>
+      </header>
 
-      <section>
-        <h2>Produtos</h2>
-        <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+      <section className="section">
+        <div className="section-header">
+          <h2>Produtos</h2>
+        </div>
+        <div className="products-grid">
           {products.map((product) => (
             <ProductCard
               key={product.id}
@@ -56,18 +82,21 @@ export default function Home() {
         </div>
       </section>
 
-      <hr style={{ margin: '2rem 0' }} />
+      <div className="content-columns">
+        <section className="section">
+          <div className="section-header">
+            <h2>Carrinho</h2>
+          </div>
+          <Cart items={cartItems} onRemove={handleRemove} />
+        </section>
 
-      <section>
-        <Cart items={cartItems} onRemove={handleRemove} />
-      </section>
-
-      <hr style={{ margin: '2rem 0' }} />
-
-      <section>
-        <h2>Finalizar Compra</h2>
-        <CheckoutForm onSubmit={handleCheckout} />
-      </section>
+        <section className="section">
+          <div className="section-header">
+            <h2>Finalizar Compra</h2>
+          </div>
+          <CheckoutForm onSubmit={handleCheckout} />
+        </section>
+      </div>
     </main>
   )
 }

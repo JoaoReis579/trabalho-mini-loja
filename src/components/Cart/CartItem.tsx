@@ -14,11 +14,20 @@ export function CartItem({ item, onRemove }: CartItemProps) {
   })
 
   return (
-    <div>
-      <span>{item.product.name}</span>
-      <span>Qtd: {item.quantity}</span>
-      <span>{formattedSubtotal}</span>
-      <button onClick={() => onRemove(item.product.id)}>Remover</button>
+    <div className="cart-item">
+      <div>
+        <span className="cart-item-name">{item.product.name}</span>
+        <span className="cart-item-quantity">Qtd: {item.quantity}</span>
+      </div>
+      <div className="cart-item-actions">
+        <span className="cart-item-subtotal">{formattedSubtotal}</span>
+        <button
+          className="secondary-btn"
+          onClick={() => onRemove(item.product.id)}
+        >
+          Remover
+        </button>
+      </div>
     </div>
   )
 }

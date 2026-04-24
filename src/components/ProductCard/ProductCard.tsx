@@ -12,18 +12,19 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
   })
 
   return (
-    <article>
-      <img src={product.image} alt={product.name} />
-
-      <span>{product.category}</span>
+    <article className="product-card">
+      <div className="product-card-top">
+        <span className="product-category">{product.category}</span>
+      </div>
 
       <h2>{product.name}</h2>
-      <p>{product.description}</p>
-      <p>{formattedPrice}</p>
+      <p className="product-description">{product.description}</p>
+      <p className="product-price">{formattedPrice}</p>
 
-      {!product.inStock && <span>Esgotado</span>}
+      {!product.inStock && <span className="badge">Esgotado</span>}
 
       <button
+        className="primary-btn"
         onClick={() => onAddToCart(product.id)}
         disabled={!product.inStock}
       >

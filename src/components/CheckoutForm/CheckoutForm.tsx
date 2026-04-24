@@ -52,8 +52,8 @@ export function CheckoutForm({ onSubmit }: CheckoutFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate>
-      <div>
+    <form className="checkout-form" onSubmit={handleSubmit} noValidate>
+      <div className="form-group">
         <label htmlFor="nome">Nome</label>
         <input
           id="nome"
@@ -62,10 +62,14 @@ export function CheckoutForm({ onSubmit }: CheckoutFormProps) {
           value={nome}
           onChange={(e) => setNome(e.target.value)}
         />
-        {errors.nome && <span role="alert">{errors.nome}</span>}
+        {errors.nome && (
+          <span role="alert" className="error-text">
+            {errors.nome}
+          </span>
+        )}
       </div>
 
-      <div>
+      <div className="form-group">
         <label htmlFor="email">E-mail</label>
         <input
           id="email"
@@ -74,10 +78,14 @@ export function CheckoutForm({ onSubmit }: CheckoutFormProps) {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
-        {errors.email && <span role="alert">{errors.email}</span>}
+        {errors.email && (
+          <span role="alert" className="error-text">
+            {errors.email}
+          </span>
+        )}
       </div>
 
-      <div>
+      <div className="form-group">
         <label htmlFor="cep">CEP</label>
         <input
           id="cep"
@@ -86,10 +94,16 @@ export function CheckoutForm({ onSubmit }: CheckoutFormProps) {
           value={cep}
           onChange={(e) => setCep(e.target.value)}
         />
-        {errors.cep && <span role="alert">{errors.cep}</span>}
+        {errors.cep && (
+          <span role="alert" className="error-text">
+            {errors.cep}
+          </span>
+        )}
       </div>
 
-      <button type="submit">Finalizar Compra</button>
+      <button className="primary-btn" type="submit">
+        Finalizar Compra
+      </button>
     </form>
   )
 }
